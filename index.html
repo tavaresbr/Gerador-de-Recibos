@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Recibos Premium</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link <!DOCTYPE html>
+    <html lang="pt-BR">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Sistema de Recibos Premium</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
+            rel="stylesheet">
+        <link rel="stylesheet" href="style.css">
+    </head>
+
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>Gerador de Recibos</h1>
+            <nav class="main-nav">
+                <button class="nav-btn active" data-view="receipt">Recibo</button>
+                <button class="nav-btn" data-view="clients">Clientes</button>
+                <button class="nav-btn" data-view="suppliers">Fornecedores</button>
+            </nav>
+        </header>
+
+        <main class="main-content">
+            <!-- Receipt View -->
+            <div id="view-receipt" class="view-section active">
+                <div class="split-layout">
+                    <section class="editor-section glass-panel">
+                        <h2>Detalhes do Pagamento</h2>
+                        <form id="receipt-form">
+                            <div class="form-group">
+                                <label for="payer-name">Nome do Pagador</label>
+                                <input type="text" id="payer-name" list="payers-list" placeholder="Ex: João da Silva"
+                                    required>
+                                <datalist id="payers-list"></datalist>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="receiver-name">Nome do Beneficiário</label>
+                                <input type="text" id="receiver-name" list="receivers-list"
+                                    placeholder="Ex: Empresa X Ltda" required>
+                                <datalist id="receivers-list"></datalist>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="amount">Valor (R$)</label>
+                                    <input type="text" id="amount" placeholder="0,00" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="date">Data</label>
+                                    <input type="date" id="date" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="reference">Referente a</label>
+                                <textarea id="reference" rows="3"
+                                    placeholder="Ex: Serviços de consultoria prestados em..."></textarea>
+                            </div>
+
+                            <div class="actions">
+                                <button type="button" id="btn-clear" class="btn btn-secondary">Limpar</button>
+                                <button type="button" id="btn-save" class="btn btn-primary">Salvar Recibo</button>
+                                <button type="button" id="btn-print" class="btn btn-secondary">Imprimir</button>
+                            </div>
+                        </form>
+                    </section>
+
+                    <section class="preview-section">
+                        <div class="preview-header">
+                            <h2>Pré-visualização</h2>
+                        </div>
+
+                        <div id="receipt-preview" class="receipt-paper">
+                            <div class="receipt-header">
+                                <h3>RECIBO DE PAGAMENTO</h3>
+                                <div class="receipt-id">#<span id="preview-id">0001</span></div>
+                            </div>
+
+                            <div class="receipt-body">
+                                <div class="receipt-row amount-row">
+                                    <span class="label">Valor:</span>
+                                    <span class="value highlight" id="preview-amount">R$ 0,00</span>
+                                </div>
+
+                                <div class="receipt-content">
+                                    <p>Recebi(emos) de <strong id="preview-payer">Nome do Pagador</strong></p>
+                                    <p>a importância de <span id="preview-amount-text" class="amount-text">(zero
+                                            reais)</span></p>
+                                    <p>referente a <span id="preview-reference">Serviços prestados...</span></p>
+                                </div>
+
+                                <div class="receipt-footer">
+                                    <div class="date-location">
+                                        <span id="preview-city">São Paulo</span>, <span
+                                            id="preview-date">--/--/----</span>
+                                    </div>
+
+                                    <div class="signature-line">
+                                        <span id="preview-receiver">Nome do Beneficiário</span>
+                                        <div class="line"></div>
+                                        <small>Assinatura</small>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="receipt-watermark">PAGO</div>
+                        </div>
+                    </section>
+                </div>
+
+                <section class="history-section glass-panel" style="margin-top: 2rem; display: none;">
+                    <h2>Histórico de Recibos</h2>
+                    <div id="history-list" class="history-list">
+                        <input type="text" id="new-supplier-name" placeholder="Nome do Fornecedor">
+                        <button id="btn-add-supplier" class="btn btn-primary">Adicionar Fornecedor</button>
+                    </div>
+                    <ul id="suppliers-list" class="entity-list">
+                        <!-- Suppliers injected here -->
+                    </ul>
+            </div>
+        </main>
+    </div>
+
+
+    <script src="script.js"></script>
+</body>
+
+</html>

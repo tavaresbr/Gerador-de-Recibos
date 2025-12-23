@@ -1,0 +1,11 @@
+{
+  "name": "sistema-recibos",
+  "version": "1.0.0",
+  "description": "Sistema de Recibos Premium",
+  "scripts": {
+    "dev": "npx -y live-server --port=3000 --open=/ --ignore=node_modules"
+  },
+  "keywords": ["receipt", "recibo"],
+  "author": "",
+  "license": "MIT"
+}
